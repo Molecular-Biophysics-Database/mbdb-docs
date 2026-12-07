@@ -7,12 +7,6 @@ Part of the rdm-14 (InvenioRDM 14 / OARepo 14) roadmap.
 
 Big task: use communities in MBDB. Decide what a community is for MBDB, its roles (owner, curator, submitter, member are configured in `invenio.cfg`), the community workflow (`common/workflows/default.py`, review before publishing as in the individual workflow), community pages and DOI prefixes. Break it into smaller issues once specified.
 
-### rdm-14: finish the remaining pages of the main page (help, available methods, ...)
-
-Part of the rdm-14 (InvenioRDM 14 / OARepo 14) roadmap.
-
-The main page links to pages that do not work yet in rdm-14, e.g. help and available methods. Port them as on mbdb-data.org (rdm-12: `ui/supported_methods`, `ui/tutorial`, `ui/under_development`) and check every link of the landing page, header and footer.
-
 ### rdm-14: ORCID login in local development
 
 Part of the rdm-14 (InvenioRDM 14 / OARepo 14) roadmap.
