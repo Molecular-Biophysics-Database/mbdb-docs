@@ -1,6 +1,31 @@
 # App Issues
 (list updates daily)
 
+### ITC Detailed record view shows the cell sample under “Sample in syringe”
+
+## Summary
+
+On the public MBDB 1.5.5 deployment, the ITC Detailed record view repeats the cell sample under **Sample in syringe**.
+
+## Steps to reproduce
+
+1. Open either published ITC record below.
+2. In **Record view**, go to **Measurements → Measurement 1** and check **Sample in cell** and **Sample in syringe**.
+3. Switch to **Detailed record view** and compare the same two sections.
+
+| Record | Sample in cell in both views | Sample in syringe in Record view (expected) | Sample in syringe in Detailed record view (actual) |
+| --- | --- | --- | --- |
+| [cfdqd-hmw49](https://mbdb-data.org/itc/cfdqd-hmw49) | Anti-thrombin, 0.011 mM | High-affinity heparin, 0.5 mM, and low-affinity heparin, 0.5 mM | Anti-thrombin, 0.011 mM |
+| [1k2e7-74459](https://mbdb-data.org/itc/1k2e7-74459) | EDTA, 0.2 mM | Calcium, 2.2 mM | EDTA, 0.2 mM |
+
+## Expected behaviour
+
+Both views should display the cell and syringe samples from their respective metadata fields. Export form each record contains distinct `sample_in_cell` and `sample_in_syringe` entries.
+
+## Cause and suggested fix
+
+Both `ITCSampleDetailedView` components receive `measurement.sample_in_cell`. Pass `measurement.sample_in_syringe` to the component labelled **Sample in syringe**.
+
 ### rdm-14: communities
 
 Part of the rdm-14 (InvenioRDM 14 / OARepo 14) roadmap.
