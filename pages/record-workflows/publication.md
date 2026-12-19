@@ -13,7 +13,7 @@ details).
 There's no restrictions on how much you can edit your draft, and how long it
 takes you to do so.
 
-Blank drafts can be created by pressing the "Deposit" button.
+Blank drafts can be created by pressing the "Start new deposition" button.
 
 ![deposit_img](/static/img/deposit.svg "deposit button")
 
@@ -25,12 +25,12 @@ pressing the "Duplicate" button.
 
 ## Submitting the record
 
-When you're satisfied with the record, you can be submit it for review. You will
+When you're satisfied with the record, you can submit it for review. You will
 not be able to submit before the draft passes validation, which checks that all
 required fields are filled, and that all fields with content contains valid data
 (*e.g.* no text in fields that only supports numbers).
 
-Submission can be done by clicking the "Submit" from either the record view page
+Submission can be done by clicking the "Submit for review" from either the record view page
 A) or from the input form B)
 
 ![submit_img](/static/img/submit.svg "submit")
@@ -42,12 +42,9 @@ submission (see [Reviewing the record](#reviewing-the-record) below).
 
 While the draft is being reviewed you will not be able to make changes to it.
 The alternative would be a nightmare for the reviewer. If you needed to make
-a change you have to cancel the review by pressing the "Submit" button and then
-press the "Cancel" button in the resulting window.
+a change to a submitted record please [contact us](https://mbdb-data.org/contact).
 
-![cancel_review_img](/static/img/cancel_review.svg "cancel review")
-
-The reviewer can then either chose to accept the draft, or reject it. In case
+The reviewer can either choose to accept a submitted draft, or reject it. In case
 the record gets rejected, it returns to the draft state and you can edit your
 draft and submit it again.
 
