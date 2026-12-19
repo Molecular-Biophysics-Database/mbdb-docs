@@ -58,12 +58,12 @@ curl -XPOST \
   -H "Content-Type: application/json" \
   -d '[{"key": "example-file.txt",
         "metadata": {
-				              "content_type": "Text",
-				              "context": "Raw measurement data",
-				              "creation_date": "2026-11-30",
-				              "originates_from": "Instrument software",
-                      "description": "Example description"
-			              }
+						"content_type": "Text",
+						"context": "Raw measurement data",
+						"creation_date": "2026-11-30",
+						"originates_from": "Instrument software",
+						"description": "Example description"
+			         }
         }]' \
   "https://mbdb-data.org/api/records/mst/x8wnj-bbe85/draft/files"
 
@@ -81,7 +81,7 @@ Where:
   * `<file-name>` is the filename (including extension)
 
 The file content should be uploaded as an octet-stream and include the content
-of the file in the request of the body
+of the file in the body of the request
 
 Example using curl:
 
