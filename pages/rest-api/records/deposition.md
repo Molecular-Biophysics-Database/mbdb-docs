@@ -7,7 +7,7 @@ The endpoint is:
 `https://mbdb-data.org/api/records/<model>/`
 
 Where:
-  * `<model>` is one of `bli, itc, mst, spr`
+  * `<model>` is one of `bli, itc, mst, spr, mp`
 
 Example using curl:
 
@@ -24,19 +24,18 @@ curl -XPOST \
 In order to upload a file, a (minimal) metadata record already needs to exist.
 Unlike with the metadata record, it takes multiple steps to upload each file:
 
- 1. Create file entry
+ 1. Create file entry with file metadata
  2. Upload the file
- 3. Upload file metadata
- 4. Commit the changes
+ 3. Commit the changes
 
-### Create file entry
+### Create file entry with file metadata
 
 The endpoint is:
 
 `https://mbdb-data.org/api/records/<model>/<record-id>/draft/files`
 
 Where:
-  * `<model>` is one of `bli, itc, mst, spr`
+  * `<model>` is one of `bli, itc, mst, spr, mp`
   * `<record-id>` is the record id
 
 The filename(s) should be supplied in the body of the request as
@@ -47,14 +46,26 @@ the following JSON array:
 Where:
   * `<file-name>` is the filename (including extension)
 
+The file metadata should be uploaded as a JSON and included
+in the body of the request (see [Files](../../datamodel/files.md#fields-available-in-files-metadata)
+for available metadata fields).
+
 Example using curl:
 
 ```bash
 curl -XPOST \
   -H "Authorization: Bearer BtMgKKIxJl838fN25PHRQtacuTJwTan0GYvDbXDB7PXoPYSHcugjZSrXQu6Y" \
   -H "Content-Type: application/json" \
-  -d '[{"key": "example.txt"}]' \
-  https://mbdb-data.org/api/records/mst/zv0gv-btp27/draft/files
+  -d '[{"key": "example-file.txt",
+        "metadata": {
+				              "content_type": "Text",
+				              "context": "Raw measurement data",
+				              "creation_date": "2026-11-30",
+				              "originates_from": "Instrument software",
+                      "description": "Example description"
+			              }
+        }]' \
+  "https://mbdb-data.org/api/records/mst/x8wnj-bbe85/draft/files"
 
 ```
 
@@ -65,7 +76,7 @@ The endpoint is:
 `https://mbdb-data.org/api/records/<model>/<record-id>/draft/files/<file-name>/content`
 
 Where:
-  * `<model>` is one of `bli, itc, mst, spr`
+  * `<model>` is one of `bli, itc, mst, spr, mp`
   * `<record-id>` is the record id
   * `<file-name>` is the filename (including extension)
 
@@ -78,46 +89,24 @@ Example using curl:
 curl -XPUT \
   -H "Authorization: Bearer BtMgKKIxJl838fN25PHRQtacuTJwTan0GYvDbXDB7PXoPYSHcugjZSrXQu6Y" \
   -H "Content-Type: application/octet-stream" \
-  -d '@example.txt' \
-  https://mbdb-data.org/api/records/mst/zv0gv-btp27/draft/files/example.txt/content
+  -d '@example-file.txt' \
+  "https://mbdb-data.org/api/records/mst/x8wnj-bbe85/draft/files/example-file.txt/content"
 ```
 
-### Add metadata to file
-The endpoint is:
-`https://mbdb-data.org/api/records/<model>/<record-id>/draft/files/<file-name>`
-
-Where:
-  * `<model>` is one of `bli, itc, mst, spr`
-  * `<record-id>` is the record id
-  * `<file-name>` is the filename (including extension)
-
-The file meta should be uploaded as a JSON and include the metadata
-in the request of the body (see [Files](../../datamodel/files.md#fields-available-in-files-metadata)
-for available metadata fields).
-
-Example using curl:
-
-```bash
-curl -XPUT \
-  -H "Authorization: Bearer BtMgKKIxJl838fN25PHRQtacuTJwTan0GYvDbXDB7PXoPYSHcugjZSrXQu6Y" \
-  -H "Content-Type: application/json" \
-  -d '{"description": "Example of a description"}' \
-  https://mbdb-data.org/api/records/mst/zv0gv-btp27/draft/files/example.txt
-```
 ### Commit changes to file
 
 The endpoint is:
 `https://mbdb-data.org/api/records/<model>/<record-id>/draft/files/<file-name>/commit`
 
 Where:
-  * `<model>` is one of `bli, itc, mst, spr`
+  * `<model>` is one of `bli, itc, mst, spr, mp`
   * `<record-id>` is the record id
   * `<file-name>` is the filename (including extension)
 
 Example using curl:
 
 ```bash
- curl -XPOST \
+curl -XPOST \
   -H "Authorization: Bearer BtMgKKIxJl838fN25PHRQtacuTJwTan0GYvDbXDB7PXoPYSHcugjZSrXQu6Y" \
-  https://mbdb-data.org/api/records/mst/zv0gv-btp27/draft/files/example.txt/commit
+  "https://mbdb-data.org/api/records/mst/x8wnj-bbe85/draft/files/example-file.txt/commit"
 ```
